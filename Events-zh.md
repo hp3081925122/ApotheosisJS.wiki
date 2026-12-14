@@ -3,19 +3,19 @@
 ## Startup 脚本事件
 ```js
 ApothEvents.registerLootCategories(event => {
-    // 1.21.1 支持 priority 优先级（越小越靠前）及 Curios EntitySlotGroup 槽位名
+    // 1.21.1+ 支持 priority 优先级（越小越靠前）及 Curios EntitySlotGroup 槽位名
     event.register('scythe', ['mainhand'], stack => stack.id == 'minecraft:diamond_hoe', 500);
 });
 
 ApothEvents.registerSpawnerStats(event => {
     event.registerBoolean('blood_moon_only', false);
     event.registerInt('xp_multiplier', 1, 1, 10);
-    // 【1.21.1 独有】浮点型自定义刷怪笼属性
+    // 【1.21.1+ 独有】浮点型自定义刷怪笼属性
     event.registerFloat('damage_scale', 1.0, 0.1, 5.0);
 });
 
 ApothEvents.lootCategoryOverride(event => {
-    // 1.21.1 推荐使用 'apotheosis:melee_weapon'（兼容自动映射 'sword' 等旧名）
+    // 1.21.1+ 推荐使用 'apotheosis:melee_weapon'（兼容自动映射 'sword' 等旧名）
     event.setItem('minecraft:stick', 'apotheosis:melee_weapon');
     event.disableItem('minecraft:wooden_sword');
 });
@@ -23,8 +23,10 @@ ApothEvents.lootCategoryOverride(event => {
 ApothEvents.enchantmentInfo(event => {
     event.modify('minecraft:sharpness', info => {
         info.maxLevel(12).maxLootLevel(8);
-        // 【1.21.1 独有】info.levelCap(15).minPowerExpr('10 * x').maxPowerExpr('10 * x + 50');
+        // 【1.21.1+ 独有】info.levelCap(15).minPowerExpr('10 * x').maxPowerExpr('10 * x + 50');
+        // 【26.1.2+ 独有】info.maxAnvilCombineLevel(11);（底层自动生成同步 NeoForge DataMap）
     });
+    event.setHardCap('minecraft:unbreaking', 10);
 });
 
 // 支持按物品 ID 过滤订阅，保证极高性能
@@ -32,7 +34,7 @@ ApothEvents.getItemSockets('minecraft:diamond_sword', event => {
     event.addSockets(1);
 });
 
-// 【1.21.1 独有】桥接 StackAttributeModifiersEvent（支持原版与 Curios 槽位组）
+// 【1.21.1+ 独有】桥接 StackAttributeModifiersEvent（支持原版与 Curios 槽位组）
 ApothEvents.itemAttributeModifiers('minecraft:diamond_sword', event => {
     event.addModifier('apothic_attributes:crit_chance', 'mypack:bonus_crit', 0.15, 'add_value', 'mainhand');
 });
@@ -40,7 +42,7 @@ ApothEvents.itemAttributeModifiers('minecraft:diamond_sword', event => {
 
 ## Server 脚本事件
 ```js
-// 【1.21.1 独有】世界等级切换与解锁拦截
+// 【1.21.1+ 独有】世界等级切换与解锁拦截
 ApothEvents.worldTierChange(event => {
     if (event.toTier == 'pinnacle' && !event.player.stages.has('endgame')) {
         event.cancel();
@@ -61,7 +63,7 @@ ApothEvents.enchantingStats(event => {
 });
 
 // 宝石镶嵌事件
-ApothEvents.canSocketGem(event => { /* event.gemId、event.gemPurity 【1.21.1 独有】、event.cancel() */ });
+ApothEvents.canSocketGem(event => { /* event.gemId、event.gemPurity 【1.21.1+ 独有】、event.cancel() */ });
 ApothEvents.socketGem(event => { /* event.setOutput(...) */ });
 
 // 重铸台、强化台与拆解台拦截
@@ -77,7 +79,7 @@ ApothEvents.augmentItem(event => {
     if (event.isUpgrade()) {
         event.setSigilCost(1);
         event.setUpgradeStep(0.5);
-        event.setMaxLevel(1.5); // 突破 1.0 上限（1.21.1 最高支持至 2.0）
+        event.setMaxLevel(1.5); // 突破 1.0 上限（1.21.1+ 最高支持至 2.0）
     }
 });
 ApothEvents.salvageItem(event => {
@@ -95,6 +97,6 @@ ApothEvents.spawnerSpawn(event => { /* 检查 event.stats 或 event.cancel() */ 
 ApothEvents.criticalStrike(event => { event.setCritMultiplier(2.0); });
 ApothEvents.dodge(event => { /* event.cancel() 使本次攻击无法被闪避 */ });
 
-// 【1.20.1 独有】Apothic Attributes 1.21.1 上游已移除 AttributeChangedValueEvent
+// 【1.20.1 独有】Apothic Attributes 1.21.1+ 上游已移除 AttributeChangedValueEvent
 ApothEvents.attributeChanged('attributeslib:crit_chance', event => { /* ... */ });
 ```

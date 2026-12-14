@@ -1,6 +1,6 @@
 # 配方 Schema
 
-## 1.21.1 NeoForge（KubeJS 7 — 按三大模块拆分为独立命名空间）
+## 26.1.2 & 1.21.1 NeoForge（KubeJS 8 / KubeJS 7 — 按三大模块拆分为独立命名空间）
 
 ```js
 ServerEvents.recipes(event => {
@@ -29,7 +29,7 @@ ServerEvents.recipes(event => {
     // 5. Apotheosis — 锻造台打孔
     event.recipes.apotheosis.add_sockets('minecraft:amethyst_shard', 4);
 
-    // 6. Apotheosis — 宝石切割台基础配方 【1.21.1 独有】
+    // 6. Apotheosis — 宝石切割台基础配方 【1.21.1+ 独有】
     event.recipes.apotheosis.basic_gem_cutting(
         'minecraft:emerald',
         'minecraft:diamond',

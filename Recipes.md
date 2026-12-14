@@ -1,6 +1,6 @@
 # Recipes
 
-## 1.21.1 NeoForge (KubeJS 7 — 3 Modular Namespaces)
+## 26.1.2 & 1.21.1 NeoForge (KubeJS 8 / KubeJS 7 — 3 Modular Namespaces)
 
 ```js
 ServerEvents.recipes(event => {

@@ -3,7 +3,7 @@
 ## Startup Scripts
 ```js
 ApothEvents.registerLootCategories(event => {
-    // On 1.21.1: supports priority (lower runs first) and Curios EntitySlotGroup names
+    // On 1.21.1 / 26.1.2: supports priority (lower runs first) and Curios EntitySlotGroup names
     event.register('scythe', ['mainhand'], stack => stack.id == 'minecraft:diamond_hoe', 500);
 });
 
@@ -15,7 +15,7 @@ ApothEvents.registerSpawnerStats(event => {
 });
 
 ApothEvents.lootCategoryOverride(event => {
-    // On 1.21.1 use 'apotheosis:melee_weapon' (1.20.1 aliases like 'sword' also auto-map)
+    // On 1.21.1+ use 'apotheosis:melee_weapon' (1.20.1 aliases like 'sword' also auto-map)
     event.setItem('minecraft:stick', 'apotheosis:melee_weapon');
     event.disableItem('minecraft:wooden_sword');
 });
@@ -24,7 +24,9 @@ ApothEvents.enchantmentInfo(event => {
     event.modify('minecraft:sharpness', info => {
         info.maxLevel(12).maxLootLevel(8);
         // [1.21.1+ Only] info.levelCap(15).minPowerExpr('10 * x').maxPowerExpr('10 * x + 50');
+        // [26.1.2+ Only] info.maxAnvilCombineLevel(11); (backed by synced NeoForge DataMap)
     });
+    event.setHardCap('minecraft:unbreaking', 10);
 });
 
 // Item-ID filtered for high performance
@@ -77,7 +79,7 @@ ApothEvents.augmentItem(event => {
     if (event.isUpgrade()) {
         event.setSigilCost(1);
         event.setUpgradeStep(0.5);
-        event.setMaxLevel(1.5); // break vanilla 1.0 cap (up to 2.0 on 1.21.1)
+        event.setMaxLevel(1.5); // break vanilla 1.0 cap (up to 2.0 on 1.21.1+)
     }
 });
 ApothEvents.salvageItem(event => {
@@ -95,6 +97,6 @@ ApothEvents.spawnerSpawn(event => { /* inspect event.stats or event.cancel() */ 
 ApothEvents.criticalStrike(event => { event.setCritMultiplier(2.0); });
 ApothEvents.dodge(event => { /* event.cancel() to make attack undodgeable */ });
 
-// [1.20.1 Only] Removed upstream in Apothic Attributes 1.21.1
+// [1.20.1 Only] Removed upstream in Apothic Attributes 1.21.1+
 ApothEvents.attributeChanged('attributeslib:crit_chance', event => { /* ... */ });
 ```
